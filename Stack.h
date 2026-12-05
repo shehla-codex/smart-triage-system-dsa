@@ -3,6 +3,7 @@
 //  Stack.h  -  Task 4: Patient Visit History (Linked-List Stack)
 //  LIFO: last visit is on top, so it is shown first.
 //  Push / Pop / Peek are all O(1).
+//  LEVEL 3: every visit also remembers which doctor treated it.
 // ============================================================
 #include <iostream>
 #include <string>
@@ -11,6 +12,7 @@ struct Visit {
     std::string date;       // when the patient was treated
     std::string diagnosis;  // doctor's note
     int priority;           // priority at that visit (1-5)
+    std::string doctor;     // doctor + department (Level 3)
 };
 
 class VisitStack {
@@ -65,6 +67,12 @@ public:
         return true;
     }
 
+    // O(k): copies visits into an array, OLDEST first (used for saving to file)
+    void toArray(Visit* out) const {
+        int i = count - 1;
+        for (Node* cur = topNode; cur != nullptr; cur = cur->next) out[i--] = cur->data;
+    }
+
     // O(k): prints from top (latest) to bottom (oldest)
     void displayAll() const {
         if (isEmpty()) {
@@ -75,7 +83,9 @@ public:
         for (Node* cur = topNode; cur != nullptr; cur = cur->next) {
             std::cout << "   " << i++ << ". [" << cur->data.date << "]"
                       << "  Priority " << cur->data.priority
-                      << "  |  " << cur->data.diagnosis << "\n";
+                      << "  |  " << cur->data.diagnosis;
+            if (!cur->data.doctor.empty()) std::cout << "  |  " << cur->data.doctor;
+            std::cout << "\n";
         }
     }
 };

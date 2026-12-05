@@ -128,6 +128,14 @@ public:
         return nullptr;
     }
 
+    // O(m + n): copies every patient pointer - used for saving
+    int collect(Patient** out) const {
+        int k = 0;
+        for (int i = 0; i < tableSize; i++)
+            for (Node* cur = table[i]; cur != nullptr; cur = cur->next) out[k++] = cur->data;
+        return k;
+    }
+
     // O(m + n): collision statistics for the demo / report
     void printStats() const {
         int used = 0, longest = 0;

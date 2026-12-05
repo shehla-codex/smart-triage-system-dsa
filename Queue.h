@@ -36,6 +36,16 @@ public:
     bool isEmpty() const { return front == nullptr; }
     int size() const { return count; }
 
+    // O(1): who is at the front (without removing)
+    Patient* peek() const { return front ? front->data : nullptr; }
+
+    // O(n): copies patient pointers in queue order - used for saving
+    int collect(Patient** out) const {
+        int i = 0;
+        for (Node* cur = front; cur != nullptr; cur = cur->next) out[i++] = cur->data;
+        return i;
+    }
+
     // O(1)
     void enqueue(Patient* p) {
         Node* n = new Node{p, nullptr};

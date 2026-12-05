@@ -29,8 +29,7 @@ private:
 
     // true if a should be served before b
     bool higher(const Patient* a, const Patient* b) const {
-        if (a->priority != b->priority) return a->priority < b->priority;
-        return a->arrivalNo < b->arrivalNo;
+        return moreUrgent(a, b);
     }
 
     // swaps two nodes AND keeps heapIndex correct (this is the "index")
@@ -74,6 +73,13 @@ private:
     }
 
 public:
+    // LEVEL 3: public so the system can compare the tops of different
+    // department heaps ("Auto" mode = most critical patient overall).
+    static bool moreUrgent(const Patient* a, const Patient* b) {
+        if (a->priority != b->priority) return a->priority < b->priority;
+        return a->arrivalNo < b->arrivalNo;
+    }
+
     PriorityHeap(int cap = 16) : size(0), capacity(cap) {
         arr = new Patient*[capacity];
     }
@@ -158,6 +164,12 @@ public:
             }
         }
         return changed;
+    }
+
+    // O(n): copies all patient pointers (any order) - used for saving
+    int collect(Patient** out) const {
+        for (int i = 0; i < size; i++) out[i] = arr[i];
+        return size;
     }
 
     // Shows waiting patients in serving order WITHOUT touching the heap
