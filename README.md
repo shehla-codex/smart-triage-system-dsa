@@ -35,8 +35,6 @@ On top of the four required tasks we added several advanced features (see [Featu
 
 ## 🌐 Live Demo
 
-🔗 **Project website:** _coming soon (GitHub Pages)_
-
  https://shehla-codex.github.io/smart-triage-system-dsa/
 
 ---
