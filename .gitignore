@@ -1,0 +1,7 @@
+# compiled program
+*.exe
+*.out
+triage
+
+# local test data (created by the program)
+triage_data.txt
