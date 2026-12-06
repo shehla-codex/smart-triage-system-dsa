@@ -2,7 +2,7 @@
 
 # 🏥 Smart Triage System
 
-### City Hospital Rawalpindi — Data Structures & Algorithms PBL
+### City Hospital Rawalpindi - Data Structures & Algorithms PBL
 
 A console-based emergency triage system written in **C++**, where every data structure
 (Heap, Hash Table, Queue, Stack) is **built from scratch** — no STL containers.
@@ -37,8 +37,7 @@ On top of the four required tasks we added several advanced features (see [Featu
 
 🔗 **Project website:** _coming soon (GitHub Pages)_
 
-<!-- LIVE DEMO LINK: paste the GitHub Pages link here, for example
-     https://shehla-codex.github.io/smart-triage-system-dsa/ -->
+ https://shehla-codex.github.io/smart-triage-system-dsa/
 
 ---
 
