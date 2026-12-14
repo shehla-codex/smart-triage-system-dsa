@@ -2,11 +2,15 @@
 
 # 🏥 Smart Triage System
 
-### City Hospital Rawalpindi — Data Structures & Algorithms PBL
+### City Hospital Rawalpindi - Data Structures & Algorithms PBL
 
 A console-based emergency triage system written in **C++**, where every data structure
+<<<<<<< HEAD
 (Heap, Hash Table, Queue, Stack) is **built from scratch** — no STL containers.
 It also comes with a **project website** (HTML / CSS / JavaScript) that shows the idea in the browser.
+=======
+(Heap, Hash Table, Queue, Stack) is **built from scratch** - no STL containers.
+>>>>>>> 7fbc9b2c351d60dcee44d17271f9fc6bc5ebbb6f
 
 ![C++11](https://img.shields.io/badge/C++11-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
 ![Data Structures](https://img.shields.io/badge/DATA_STRUCTURES-6C3BAA?style=for-the-badge)
@@ -36,12 +40,16 @@ On top of the four required tasks we added several advanced features (see [Featu
 
 ## 🌐 Live Demo
 
+<<<<<<< HEAD
 🔗 **Project website:** [https://shehla-codex.github.io/smart-triage-system-dsa/](https://shehla-codex.github.io/smart-triage-system-dsa/)
 
 The website (`index.html`) is a browser version of the project. It works on any device, with nothing to install.
 See the [website screenshots](#-project-website) below.
 
 > The real, complete project is the **C++ program** in this repository. The website is a visual demo of the same idea.
+=======
+ https://shehla-codex.github.io/smart-triage-system-dsa/
+>>>>>>> 7fbc9b2c351d60dcee44d17271f9fc6bc5ebbb6f
 
 ---
 
@@ -61,7 +69,7 @@ See the [website screenshots](#-project-website) below.
 | Feature | Description |
 |---------|-------------|
 | 🧮 **Symptom Scoring Engine** | Symptoms are looked up in a second hash table, weights are added (plus an age bonus for children and elderly) and the score becomes the priority automatically. |
-| 🔗 **Indexed Heap** | Every patient remembers his position in the heap, so after the hash table finds him in `O(1)`, his priority is updated or he is removed in `O(log n)` — no scanning. |
+| 🔗 **Indexed Heap** | Every patient remembers his position in the heap, so after the hash table finds him in `O(1)`, his priority is updated or he is removed in `O(log n)` - no scanning. |
 | ⏳ **Aging (anti-starvation)** | A patient who keeps waiting becomes one level more critical after every 3 served patients. Queue patients are promoted into the heap, so nobody waits forever. |
 | ♻️ **Dynamic Rehashing + Statistics** | The hash table starts small and doubles (next prime) when the load factor passes 0.75. A statistics screen shows collisions, longest chain and rehash count. |
 | 🏢 **Multi-Department system** | **Emergency, Cardiology, General** — each with its own heap, OPD queue and doctors. The department is chosen from the most severe symptom; priority 1 always goes to Emergency. |
