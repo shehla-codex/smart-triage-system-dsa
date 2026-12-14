@@ -6,6 +6,7 @@
 
 A console-based emergency triage system written in **C++**, where every data structure
 (Heap, Hash Table, Queue, Stack) is **built from scratch** — no STL containers.
+It also comes with a **project website** (HTML / CSS / JavaScript) that shows the idea in the browser.
 
 ![C++11](https://img.shields.io/badge/C++11-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
 ![Data Structures](https://img.shields.io/badge/DATA_STRUCTURES-6C3BAA?style=for-the-badge)
@@ -35,10 +36,12 @@ On top of the four required tasks we added several advanced features (see [Featu
 
 ## 🌐 Live Demo
 
-🔗 **Project website:** _coming soon (GitHub Pages)_
+🔗 **Project website:** [https://shehla-codex.github.io/smart-triage-system-dsa/](https://shehla-codex.github.io/smart-triage-system-dsa/)
 
-<!-- LIVE DEMO LINK: paste the GitHub Pages link here, for example
-     https://shehla-codex.github.io/smart-triage-system-dsa/ -->
+The website (`index.html`) is a browser version of the project. It works on any device, with nothing to install.
+See the [website screenshots](#-project-website) below.
+
+> The real, complete project is the **C++ program** in this repository. The website is a visual demo of the same idea.
 
 ---
 
@@ -67,6 +70,7 @@ On top of the four required tasks we added several advanced features (see [Featu
 | ↩️ **Undo (stack of snapshots)** | The last 20 actions (check-in, call next, priority change, load) can be undone — aging, doctor rotation and history are restored correctly. |
 | 💾 **Save / Load** | Data is saved to `triage_data.txt` on exit and loaded automatically on start-up. Damaged files are detected and never crash the program. |
 | 📊 **Benchmark mode** | Generates random patients, measures every operation and checks correctness, proving the 1-second search requirement with real numbers. |
+| 🌐 **Project website** | A browser version with a dashboard and a live waiting queue, hosted on GitHub Pages. |
 
 ---
 
@@ -138,35 +142,45 @@ Children (≤ 5 years) and elderly (≥ 65 years) get **+2** score.
 
 ## 📸 Screenshots
 
-### Main menu
+### 💻 C++ console program
+
+#### Main menu
 <img src="screenshots/01-main-menu.png" alt="Main menu" width="700">
 
-### Symptom scoring and automatic priority
+#### Symptom scoring and automatic priority
 <img src="screenshots/02-checkin-scoring.png" alt="Check-in with symptom scoring" width="700">
 
-### Waiting lists of all three departments
+#### Waiting lists of all three departments
 <img src="screenshots/03-waiting-lists.png" alt="Waiting lists" width="700">
 
-### Doctor calls the most critical patient (Auto mode)
+#### Doctor calls the most critical patient (Auto mode)
 <img src="screenshots/04-doctor-auto-call.png" alt="Doctor auto call" width="700">
 
-### Aging in action
+#### Aging in action
 <img src="screenshots/05-aging.png" alt="Aging" width="700">
 
-### Indexed heap: update a patient's priority
+#### Indexed heap: update a patient's priority
 <img src="screenshots/06-priority-update.png" alt="Priority update" width="700">
 
-### Undo last action
+#### Undo last action
 <img src="screenshots/07-undo.png" alt="Undo" width="700">
 
-### Save and load
+#### Save and load
 <img src="screenshots/08-save-load.png" alt="Save and load" width="700">
 
-### Rehashing and hash table statistics
+#### Rehashing and hash table statistics
 <img src="screenshots/09-hash-stats-rehash.png" alt="Rehash and hash statistics" width="700">
 
-### Benchmark mode
+#### Benchmark mode
 <img src="screenshots/10-benchmark.png" alt="Benchmark" width="700">
+
+### 🌐 Project website
+
+#### Dashboard
+<img src="screenshots/11-web-dashboard.png" alt="Website dashboard" width="700">
+
+#### Patient queue
+<img src="screenshots/12-web-queue.png" alt="Website patient queue" width="700">
 
 ---
 
@@ -191,7 +205,7 @@ Children (≤ 5 years) and elderly (≥ 65 years) get **+2** score.
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JAVASCRIPT-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 
-> The program uses only `std::string` and the standard input/output, file, time and random libraries.
+> The C++ program uses only `std::string` and the standard input/output, file, time and random libraries.
 > **No** `vector`, `map`, `unordered_map`, `stack`, `queue` or `priority_queue`.
 
 ---
@@ -255,6 +269,9 @@ smart-triage-system-dsa/
 ├── UndoStack.h       # undo (bounded stack of snapshots)
 ├── Storage.h         # save / load to text file
 ├── Benchmark.h       # benchmark mode
+├── index.html        # project website (GitHub Pages)
+├── .gitignore        # files Git should ignore
+├── README.md         # this file
 └── screenshots/      # images used in this README
 ```
 
@@ -307,6 +324,10 @@ Choose `1` and check in these patients (CNIC, name, age, symptoms):
 | 1004 | Omar | 40 | `cold` | Priority 5 → **General** OPD queue |
 
 Then choose `5` to see the waiting lists and `2` → `4` (Auto) to let a doctor see the most critical patient first.
+
+### Open the website locally
+
+No build needed: just double-click `index.html`, or visit the [live demo](#-live-demo).
 
 ---
 

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Triage System</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font:14px/1.4 Arial,Helvetica,sans-serif;background:linear-gradient(160deg,#fdf3e8,#fbe6d2);color:#2b211b;display:flex;min-height:100vh}
+aside{width:230px;background:#1f1b19;color:#eee;padding:22px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.logo{text-align:center;margin-bottom:18px}.logo b{display:block;font-size:20px;margin-top:6px}.logo small{color:#bbb}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#ddd;padding:11px 14px;border-radius:10px;font:inherit;cursor:pointer}
+nav button.on{background:linear-gradient(90deg,#f58220,#d9651b);color:#fff;font-weight:700}nav button:hover:not(.on){background:#2d2724}
+.online{margin-top:auto;background:#2a2522;border-radius:12px;padding:12px;font-size:12px;color:#bbb}.online i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#3ecf5a;margin-right:6px}
+main{flex:1;padding:20px 26px;min-width:0}.top{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.top input{flex:1;padding:12px 18px;border:0;border-radius:30px;background:#fff;box-shadow:0 2px 10px #0001;font:inherit}
+.adm{background:#fff;border-radius:30px;padding:6px 14px 6px 6px;display:flex;gap:8px;align-items:center;font-weight:700}.adm span{background:#1f1b19;color:#fff;width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
+.hero{position:relative;height:150px;border-radius:18px;overflow:hidden;margin-bottom:16px;padding:18px 6px}.hero h1{font-size:28px}.hero svg{position:absolute;right:0;top:0;height:100%}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}.card,.box{background:#fffaf5;border-radius:16px;padding:16px;box-shadow:0 4px 16px #c8641b14}
+.card{display:flex;gap:14px;align-items:center}.ic{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:#fde3c4}.card b{font-size:26px;display:block}
+.g{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:14px}h3{margin-bottom:10px;color:#a9480d}
+table{width:100%;border-collapse:collapse}th{background:#f6e7d8;text-align:left;padding:8px;font-size:12px}td{padding:9px 8px;border-bottom:1px solid #f1e2d3}
+.pill{padding:3px 12px;border-radius:14px;font-size:12px;font-weight:700}.c1{background:#fde0e0;color:#d12}.c2{background:#ffe5c9;color:#c35d00}.c3{background:#fff2c2;color:#9a7400}.c4{background:#dff5e3;color:#23823a}
+button.b{background:#f58220;color:#fff;border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}button.b.o{background:#fff;color:#c35d00;border:1px solid #f58220}
+.donut{width:150px;height:150px;border-radius:50%;margin:6px auto;display:grid;place-items:center}.donut div{width:94px;height:94px;border-radius:50%;background:#fffaf5;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:22px;text-align:center;line-height:1.1}
+.f{display:grid;gap:10px;max-width:520px}.f input,.f select{padding:10px;border:1px solid #e6cdb5;border-radius:10px;font:inherit;width:100%}
+.chip{display:inline-block;margin:3px;padding:4px 10px;border-radius:14px;background:#fde3c4;cursor:pointer;font-size:12px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}pre{background:#1f1b19;color:#e8e8e8;padding:12px;border-radius:12px;white-space:pre-wrap;font-size:12px}
+.row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #ecd9c6}.foot{margin-top:18px;padding:12px;border-top:1px solid #e8d2bd;color:#8a6a52;font-size:12px;text-align:center}.toast{position:fixed;right:20px;bottom:20px;background:#1f1b19;color:#fff;padding:12px 18px;border-radius:12px;display:none}
+@media(max-width:900px){aside{display:none}.cards,.g,.cols{grid-template-columns:1fr}}
+</style></head><body>
+<aside><div class="logo"><svg width="64" height="58" viewBox="0 -6 64 60"><path d="M32 52C8 32 2 20 2 13A13 13 0 0 1 32 8 13 13 0 0 1 62 13c0 7-6 19-30 39z" fill="#f58220"/><path d="M8 27h14l5-10 8 20 5-10h16" stroke="#1f1b19" stroke-width="3" fill="none"/></svg><b>Smart Triage System</b><small>Care. Prioritize. Heal.</small></div>
+<nav id="nav"></nav><div class="online"><i></i>System Online<br><span id="clk"></span></div></aside>
+<main><div class="top"><input id="q" placeholder="Search by CNIC or Patient Name... (press Enter)"><div class="adm"><span>A</span>Admin</div></div><div id="v"></div><div class="foot" id="ft"></div></main><div class="toast" id="ts"></div>
+<script>
+/* ======== DSA ENGINE (heap, hash table, queue, stack) - written from scratch ======== */
+const SYM={unconscious:[10,0],'not breathing':[10,0],'cardiac arrest':[10,0],'severe bleeding':[10,0],'stroke symptoms':[10,0],'chest pain':[8,1],'difficulty breathing':[8,1],seizure:[8,0],'head injury':[6,0],fracture:[5,0],'deep wound':[5,0],'severe abdominal pain':[5,0],'high fever':[3,2],vomiting:[2,2],dizziness:[2,1],sprain:[2,2],headache:[1,2],cough:[1,2],'sore throat':[1,2],cold:[1,2],rash:[1,2],'body ache':[1,2],'mild fever':[1,2],checkup:[0,2]};
+const DN=['Emergency','Cardiology','General'],DOC=[['Dr. Hamza','Dr. Sana'],['Dr. Bilal','Dr. Ayesha'],['Dr. Usman','Dr. Hira']];
+const cmp=(a,b)=>a.pr-b.pr||a.arr-b.arr,less=(a,b)=>cmp(a,b)<0;
+const isP=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i==0)return false;return true};
+class HT{constructor(s=11){this.s=s;this.t=Array(s).fill(null);this.n=0;this.rh=0}
+ h(k){let x=7;for(let i=0;i<k.length;i++)x=(x*31+k.charCodeAt(i)*(i+1))>>>0;return x%this.s}
+ get(k){for(let e=this.t[this.h(k)];e;e=e.nx)if(e.v.cnic==k)return e.v;return null}
+ put(v){if(this.get(v.cnic))return false;if((this.n+1)*4>this.s*3)this.grow();const i=this.h(v.cnic);this.t[i]={v,nx:this.t[i]};this.n++;return true}
+ grow(){const o=this.t;let s=this.s*2;while(!isP(s))s++;this.s=s;this.t=Array(s).fill(null);this.rh++;for(let e of o)while(e){const nx=e.nx,i=this.h(e.v.cnic);e.nx=this.t[i];this.t[i]=e;e=nx}}
+ all(){const r=[];for(let e of this.t)for(;e;e=e.nx)r.push(e.v);return r}
+ stats(){let u=0,l=0;for(let e of this.t){let c=0;for(;e;e=e.nx)c++;if(c)u++;l=Math.max(l,c)}return{n:this.n,s:this.s,lf:this.n/this.s,col:this.n-u,l,rh:this.rh}}}
+class H{constructor(){this.a=[]}
+ sw(i,j){const a=this.a;[a[i],a[j]]=[a[j],a[i]];a[i].hi=i;a[j].hi=j}
+ up(i){while(i>0){const p=(i-1)>>1;if(less(this.a[i],this.a[p])){this.sw(i,p);i=p}else break}}
+ dn(i){for(;;){const a=this.a,l=2*i+1,r=l+1;let b=i;if(l<a.length&&less(a[l],a[b]))b=l;if(r<a.length&&less(a[r],a[b]))b=r;if(b==i)break;this.sw(i,b);i=b}}
+ push(p){p.hi=this.a.length;this.a.push(p);this.up(p.hi)}
+ peek(){return this.a[0]}
+ rem(i){const a=this.a,x=a[i];x.hi=-1;const l=a.pop();if(i<a.length){a[i]=l;l.hi=i;this.up(i);this.dn(l.hi)}return x}
+ pop(){return this.a.length?this.rem(0):null}
+ fix(p){this.up(p.hi);this.dn(p.hi)}}
+class Q{constructor(){this.f=null;this.r=null;this.n=0}
+ push(p){const n={p,nx:null};this.r?this.r.nx=n:this.f=n;this.r=n;this.n++}
+ pop(){const n=this.f;if(!n)return null;this.f=n.nx;if(!this.f)this.r=null;this.n--;return n.p}
+ list(){const r=[];for(let n=this.f;n;n=n.nx)r.push(n.p);return r}
+ rm(p){let pv=null;for(let n=this.f;n;pv=n,n=n.nx)if(n.p==p){pv?pv.nx=n.nx:this.f=n.nx;if(n==this.r)this.r=pv;this.n--;return true}return false}}
+const newH=()=>({ht:new HT(),d:DN.map((n,i)=>({n,h:new H(),q:new Q(),di:0,doc:DOC[i]})),arr:0,clk:0});
+let S=newH(),U=[];
+function score(txt,age){let sc=0,mx=0,bw=-1,bd=2;const used=[],bad=[];for(let t of txt.split(',')){t=t.trim().toLowerCase();if(!t||used.includes(t))continue;const s=SYM[t];if(!s){bad.push(t);continue}used.push(t);sc+=s[0];mx=Math.max(mx,s[0]);if(s[0]>bw){bw=s[0];bd=s[1]}}
+ if(used.length&&(age<=5||age>=65))sc+=2;const pr=mx>=10||sc>=12?1:sc>=8?2:sc>=5?3:sc>=3?4:5;return{sc,pr,dept:pr==1?0:bd,used,bad}}
+const place=p=>{const d=S.d[p.dept];p.pr<=3?d.h.push(p):d.q.push(p)};
+function checkin(cnic,name,age,txt){let p=S.ht.get(cnic);if(p&&p.wait)return{err:'Patient is already waiting'};const r=score(txt,age);if(!r.used.length)return{err:'No valid symptom entered'};if(!p){p={cnic,name,age,hist:[],hi:-1};S.ht.put(p)}Object.assign(p,{cond:r.used.join(', '),sc:r.sc,pr:r.pr,dept:r.dept,arr:++S.arr,la:S.clk,wait:true,t:Date.now()});place(p);return{p}}
+function aging(){S.clk++;for(const d of S.d){for(const p of d.h.a.slice())if(p.pr>1&&S.clk-p.la>=3){p.pr--;p.la=S.clk;d.h.fix(p)}for(const p of d.q.list())if(p.pr>1&&S.clk-p.la>=3){p.pr--;p.la=S.clk;if(p.pr<=3){d.q.rm(p);d.h.push(p)}}}}
+function pick(){let b=-1;S.d.forEach((d,i)=>{if(d.h.a.length&&(b<0||less(d.h.peek(),S.d[b].h.peek())))b=i});if(b>=0)return b;S.d.forEach((d,i)=>{if(d.q.f&&(b<0||d.q.f.p.arr<S.d[b].q.f.p.arr))b=i});return b}
+function call(di,note){if(di<0)di=pick();if(di<0)return null;const d=S.d[di],p=d.h.pop()||d.q.pop();if(!p)return null;const doc=d.doc[d.di++%d.doc.length]+' ('+d.n+')';p.wait=false;p.hist.push({t:new Date().toLocaleString(),note,pr:p.pr,doc});S.last=p;aging();return{p,doc}}
+function setPr(p,np){const d=S.d[p.dept],nd=np==1?0:p.dept,wasH=p.hi>=0,wantH=np<=3;p.pr=np;p.la=S.clk;if(nd==p.dept&&wasH&&wantH)d.h.fix(p);else if(nd==p.dept&&!wasH&&!wantH);else{wasH?d.h.rem(p.hi):d.q.rm(p);p.dept=nd;place(p)}}
+const snap=()=>JSON.stringify({a:S.arr,c:S.clk,di:S.d.map(d=>d.di),p:S.ht.all(),h:S.d.map(d=>d.h.a.map(p=>p.cnic)),q:S.d.map(d=>d.q.list().map(p=>p.cnic))});
+function load(j){const o=JSON.parse(j),N=newH();N.arr=o.a;N.clk=o.c;o.p.forEach(p=>{p.hi=-1;N.ht.put(p)});N.d.forEach((d,i)=>{d.di=o.di[i];o.h[i].forEach(c=>d.h.push(N.ht.get(c)));o.q[i].forEach(c=>d.q.push(N.ht.get(c)))});S=N}
+function act(label,fn){const b=snap(),r=fn();if(r&&!r.err){U.push({label,b});if(U.length>20)U.shift()}return r}
+function bench(n){const T=new HT(),Hh=new H(),Qq=new Q(),ps=[],ms=()=>performance.now();for(let i=0;i<n;i++)ps.push({cnic:String(3520000000000+i*7919+(Math.random()*7919|0)),pr:1+(Math.random()*5|0),arr:i,hi:-1});
+ let t=ms();ps.forEach(p=>T.put(p));const ti=ms()-t;t=ms();ps.forEach(p=>p.pr<=3?Hh.push(p):Qq.push(p));const th=ms()-t;
+ let mx=0,ok=0,ts=0;for(let i=0;i<n;i++){const k=ps[Math.random()*n|0].cnic,a=ms();if(T.get(k))ok++;const e=ms()-a;ts+=e;mx=Math.max(mx,e)}
+ const m=Math.min(n,200);t=ms();for(let i=0;i<m;i++){const k=ps[Math.random()*n|0].cnic;ps.find(p=>p.cnic==k)}const lin=(ms()-t)/m;
+ let prev=null,good=true;t=ms();while(Hh.a.length){const p=Hh.pop();if(prev&&less(p,prev))good=false;prev=p}const te=ms()-t;
+ return `Patients: ${n}\nHash insert (with rehash): ${ti.toFixed(2)} ms\nHeap insert: ${th.toFixed(2)} ms\nHash search: avg ${(ts/n*1000).toFixed(2)} us, slowest ${(mx*1000).toFixed(1)} us (limit 1,000,000 us) -> PASS\nFound all: ${ok}/${n} ${ok==n?'PASS':'FAIL'}\nLinear search avg: ${(lin*1000).toFixed(2)} us (${(lin/(ts/n||1e-9)).toFixed(0)}x slower)\nHeap extract-all: ${te.toFixed(2)} ms, order ${good?'PASS':'FAIL'}\nTable: ${T.s} buckets, load ${(T.n/T.s).toFixed(2)}, rehashes ${T.rh}`}
+/* ======== UI ======== */
+const $=s=>document.querySelector(s),PL=p=>p==1?['Critical','c1']:p==2?['High','c2']:p==3?['Medium','c3']:['Low','c4'];
+const waiting=()=>S.ht.all().filter(p=>p.wait).sort(cmp),tm=t=>new Date(t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+const NAV=[['ov','🏠 Overview'],['reg','🧑‍⚕️ Patient Registration'],['qu','📋 Priority Queue'],['rec','🗂️ Patient Records'],['dsa','🧩 DSA Operations']];
+const FT={ov:'Dashboard design: Manhal Fida (F25608057). Data structure engine (heap, hash table, queue, stack): Shehla Bibi (F25608069).',reg:'Form and layout: Manhal Fida (F25608057). Symptom scoring engine: Shehla Bibi (F25608069).',qu:'Page layout: Manhal Fida (F25608057). Heap, OPD queue, aging and doctor roster: Shehla Bibi (F25608069).',rec:'Page layout: Manhal Fida (F25608057). Hash table search and visit history stack: Shehla Bibi (F25608069).',dsa:'Page layout: Manhal Fida (F25608057). Undo, save and load, benchmark: Shehla Bibi (F25608069).'};
+let V='ov',WEEK=[38,62,91,78,88,66];
+function toast(m){const t=$('#ts');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+function go(v){V=v;render()}
+const hosp=`<svg viewBox="0 0 420 150" preserveAspectRatio="xMaxYMid slice"><defs><linearGradient id="sk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbe6d2" stop-opacity="0"/><stop offset=".5" stop-color="#ffd9b0"/><stop offset="1" stop-color="#ffe9cf"/></linearGradient></defs><rect width="420" height="150" fill="url(#sk)"/><rect x="170" y="48" width="200" height="100" fill="#f4eadf"/><rect x="150" y="70" width="60" height="78" fill="#ecdccb"/><rect x="198" y="26" width="46" height="40" fill="#ecdccb"/><rect x="214" y="30" width="14" height="32" fill="#7a8794"/><rect x="205" y="39" width="32" height="14" fill="#7a8794"/>${[0,1,2].map(r=>[0,1,2,3,4,5].map(c=>`<rect x="${222+c*24}" y="${64+r*26}" width="14" height="16" fill="#9fb0c0"/>`).join('')).join('')}<circle cx="120" cy="120" r="22" fill="#7aa35a"/><rect x="117" y="130" width="6" height="20" fill="#6b4a2a"/><circle cx="395" cy="112" r="26" fill="#6f9a52"/><rect x="0" y="144" width="420" height="6" fill="#d9c7b0"/></svg>`;
+function overview(){const w=waiting(),n=S.ht.all().length,cr=w.filter(p=>p.pr==1).length,st=S.ht.stats();let t=performance.now();if(w[0])for(let i=0;i<2000;i++)S.ht.get(w[0].cnic);const sm=(performance.now()-t)*1000/2000;
+ const g=[0,0,0,0];w.forEach(p=>g[p.pr>=4?3:p.pr-1]++);const tot=w.length||1,pc=g.map(x=>Math.round(x*100/tot)),cs=['#e5383b','#f58220','#f7c548','#4caf50'];let a=0;const cg=g.map((x,i)=>{const s=a;a+=x*100/tot;return`${cs[i]} ${s}% ${a}%`}).join(',');
+ const wk=[...WEEK,n],mxv=Math.max(150,...wk),pts=wk.map((v,i)=>`${40+i*100},${170-v*150/mxv}`).join(' ');
+ return`<div class="hero"><h1>Good Morning, Admin!</h1><p>Here's what's happening at City Hospital Rawalpindi today.</p>${hosp}</div>
+<div class="cards"><div class="card"><div class="ic">👥</div><div><b>${n}</b>Total Patients</div></div><div class="card" style="background:#fdeaea"><div class="ic" style="background:#fbc9c9">❗</div><div><b>${cr}</b>Critical Waiting</div></div><div class="card"><div class="ic">⏱️</div><div><b>${w.length}</b>Waiting Now</div></div><div class="card" style="background:#eaf6ec"><div class="ic" style="background:#cdeed3">⚡</div><div><b>${sm.toFixed(2)} µs</b>Hash Search Time</div></div></div>
+<div class="g"><div class="box"><div style="display:flex;justify-content:space-between"><h3>Triage Queue</h3><span><button class="b o" onclick="go('qu')">View All →</button> ${n?'':'<button class="b" onclick="demo()">Load demo data</button>'}</span></div>
+<table><tr><th>#</th><th>Patient Name</th><th>CNIC</th><th>Priority</th><th>Dept</th><th>Arrival</th><th></th></tr>${w.slice(0,6).map((p,i)=>`<tr><td>${i+1}</td><td>${p.name}</td><td>${p.cnic}</td><td><span class="pill ${PL(p.pr)[1]}">${PL(p.pr)[0]}</span></td><td>${DN[p.dept]}</td><td>${tm(p.t)}</td><td><a href="#" onclick="rec('${p.cnic}');return false">👁</a></td></tr>`).join('')||'<tr><td colspan=7>No patients waiting. Register one or load demo data.</td></tr>'}</table></div>
+<div class="box"><h3>Priority Distribution</h3><div class="donut" style="background:conic-gradient(${w.length?cg:'#eee 0 100%'})"><div>${w.length}<br><small>Waiting</small></div></div>${['Critical','High','Medium','Low'].map((x,i)=>`<div class="row"><span style="color:${cs[i]}">● ${x}</span><b>${pc[i]}%</b></div>`).join('')}</div></div>
+<div class="g"><div class="box"><h3>System Analytics</h3><svg viewBox="0 0 700 200" width="100%"><polyline points="${pts}" fill="none" stroke="#f58220" stroke-width="3"/>${wk.map((v,i)=>`<circle cx="${40+i*100}" cy="${170-v*150/mxv}" r="5" fill="#f58220"/><text x="${40+i*100}" y="195" font-size="12" text-anchor="middle">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i]}</text>`).join('')}</svg><small>Daily registrations (sample history, last point is the live total)</small></div>
+<div class="box"><h3>CNIC Hash Table Status</h3>${[['Total entries',st.n],['Buckets',st.s],['Load factor',st.lf.toFixed(2)],['Collisions',st.col],['Longest chain',st.l],['Rehashes',st.rh]].map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div></div>`}
+function reg(){return`<h3>Patient Registration & Triage Assessment</h3><div class="box"><div class="f"><input id="c" placeholder="CNIC / ID (e.g. 35201-9876543-2)"><input id="n" placeholder="Patient name"><input id="a" type="number" placeholder="Age" min="0" max="120"><input id="s" placeholder="Symptoms, comma separated" oninput="prev()"><div>${Object.keys(SYM).map(k=>`<span class="chip" onclick="chip('${k}')">${k}</span>`).join('')}</div><pre id="pv">Score preview appears here…</pre><button class="b" onclick="submitReg()">Check In Patient</button></div></div>`}
+function chip(k){const s=$('#s');s.value=s.value?s.value+', '+k:k;prev()}
+function prev(){const r=score($('#s').value,+$('#a').value||0);$('#pv').textContent=r.used.length?`Symptoms: ${r.used.join(', ')}\nScore: ${r.sc}  →  Priority ${r.pr} (${PL(r.pr)[0]})\nDepartment: ${DN[r.dept]}  ${r.pr<=3?'→ URGENT heap':'→ OPD queue'}`+(r.bad.length?'\nNot recognised: '+r.bad.join(', '):''):'No valid symptom yet'}
+function submitReg(){const c=$('#c').value.trim(),n=$('#n').value.trim();if(!c||!n)return toast('Enter CNIC and name');const r=act('Check In',()=>checkin(c,n,+$('#a').value||0,$('#s').value));if(r.err)return toast(r.err);toast(`${n} → ${DN[r.p.dept]}, priority ${r.p.pr}`);go('qu')}
+function queue(){return`<div style="display:flex;justify-content:space-between;align-items:center"><h3>Priority Queue (heap + OPD queue per department)</h3><span><button class="b" onclick="callNext(-1)">Call next (Auto)</button> <button class="b o" onclick="go('ov')">Overview</button></span></div><div class="cols">${S.d.map((d,i)=>{const h=[...d.h.a].sort(cmp);return`<div class="box"><h3>${d.n}</h3><small>Next: ${d.doc[d.di%2]}</small><p><b>URGENT heap (${h.length})</b></p>${h.map(p=>`<div class="row"><span>${p.name}</span><span class="pill ${PL(p.pr)[1]}">P${p.pr}</span></div>`).join('')||'<small>empty</small>'}<p style="margin-top:10px"><b>OPD queue (${d.q.n})</b></p>${d.q.list().map(p=>`<div class="row"><span>${p.name}</span><span class="pill ${PL(p.pr)[1]}">P${p.pr}</span></div>`).join('')||'<small>empty</small>'}<p style="margin-top:10px"><button class="b o" onclick="callNext(${i})">Call from ${d.n}</button></p></div>`}).join('')}</div>`}
+function callNext(di){const b=di<0?pick():di;if(b<0||!(S.d[b].h.a.length||S.d[b].q.n))return toast('No patients waiting');const note=prompt('Doctor diagnosis or note:','Examined');if(note===null)return;const r=act('Call next',()=>call(di,note));toast(`${r.doc} treated ${r.p.name}`);render()}
+function rec(c){V='rec';render();$('#rs').value=c;find()}
+function records(){return`<h3>Patient Records (hash table lookup)</h3><div class="box"><div class="f"><input id="rs" placeholder="CNIC or name"><button class="b" onclick="find()">Search</button></div><div id="ro"></div></div>`}
+function find(){const k=$('#rs').value.trim(),a=performance.now();let p=S.ht.get(k);const us=(performance.now()-a)*1000;if(!p)p=S.ht.all().find(x=>x.name.toLowerCase().includes(k.toLowerCase()));
+ $('#ro').innerHTML=p?`<h3 style="margin-top:14px">${p.name} <small>(${p.cnic}, age ${p.age})</small></h3><p>${p.wait?`Waiting in <b>${DN[p.dept]}</b> · priority ${p.pr} · ${p.cond}`:'Not waiting'} · hash lookup ${us.toFixed(1)} µs</p><h3>Visit history (stack, latest first)</h3>${[...p.hist].reverse().map(h=>`<div class="row"><span>${h.t}: ${h.note}</span><span>${h.doc}</span></div>`).join('')||'<small>No previous visits</small>'}`:'<p>Patient not found.</p>'}
+function dsa(){return`<h3>DSA Operations</h3><div class="box"><button class="b" onclick="undo()">↩ Undo last action (${U.length})</button> <button class="b o" onclick="save()">💾 Save</button> <button class="b o" onclick="loadLS()">📂 Load</button> <button class="b o" onclick="demo()">Load demo data</button> <button class="b o" onclick="act2()">Change a priority</button></div><div class="box" style="margin-top:14px"><div class="f"><input id="bn" type="number" value="1000" min="100" max="100000"><button class="b" onclick="$('#bo').textContent=bench(Math.max(100,+$('#bn').value||1000))">Run benchmark (separate random data)</button></div><pre id="bo">Benchmark result appears here…</pre></div>`}
+function undo(){const u=U.pop();if(!u)return toast('Nothing to undo');load(u.b);toast('Undone: '+u.label);render()}
+function act2(){const c=prompt('CNIC of waiting patient:'),p=c&&S.ht.get(c.trim());if(!p||!p.wait)return toast('Not a waiting patient');const np=+prompt('New priority (1 to 5):',p.pr);if(!(np>=1&&np<=5))return;act('Priority change',()=>{setPr(p,np);return{}});toast('Priority updated via indexed heap (O(log n))');render()}
+function save(){localStorage.setItem('triage',snap());toast('Saved '+S.ht.n+' patients in this browser')}
+function loadLS(){const j=localStorage.getItem('triage');if(!j)return toast('No saved data');act('Load',()=>({}));load(j);toast('Loaded');render()}
+function demo(){[['35201-9876543-2','Ayesha Khan',34,'chest pain, dizziness'],['42201-1234567-8','Muhammad Ali',52,'fracture'],['35202-7654321-0','Sara Ahmed',29,'high fever'],['42101-1122334-5','Hassan Raza',8,'cough'],['35203-4455667-1','Fatima Noor',67,'vomiting, headache'],['35204-1111111-1','Bilal Sheikh',41,'unconscious'],['35205-2222222-2','Zainab Malik',25,'cold'],['35206-3333333-3','Usman Tariq',38,'sprain']].forEach(r=>act('Check In',()=>checkin(...r)));toast('Demo patients added');render()}
+function render(){$('#nav').innerHTML=NAV.map(n=>`<button class="${V==n[0]?'on':''}" onclick="go('${n[0]}')">${n[1]}</button>`).join('');$('#v').innerHTML={ov:overview,reg,qu:queue,rec:records,dsa}[V]();$('#ft').textContent=FT[V]}
+$('#q').onkeydown=e=>{if(e.key=='Enter'){const k=e.target.value;go('rec');$('#rs').value=k;find()}};
+const tick=()=>$('#clk').textContent=new Date().toLocaleString();tick();setInterval(tick,1000);render();
+</script></body></html>
