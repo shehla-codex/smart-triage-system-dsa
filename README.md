@@ -182,15 +182,13 @@ Children (≤ 5 years) and elderly (≥ 65 years) get **+2** score.
 #### Benchmark mode
 <img src="screenshots/10-benchmark.png" alt="Benchmark" width="700">
 
-### 🌐 Project website
+## 🌐 Project Website
 
-#### Dashboard
-<img src="screenshots/11-web-dashboard.png" alt="Website dashboard" width="700">
+### Dashboard
+![Dashboard](screenshots/01-main-menu.png)
 
-#### Patient queue
-<img src="screenshots/12-web-queue.png" alt="Website patient queue" width="700">
-
----
+### Patient Queue
+![Patient Queue](screenshots/03-waiting-lists.png)
 
 ## 🛠️ Tech Stack
 
